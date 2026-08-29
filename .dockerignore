@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+.git
+.claude
+.env
+.env.*
+!.env.example
+dist
+**/dist
+data
+*.db
+*.db-shm
+*.db-wal
+design

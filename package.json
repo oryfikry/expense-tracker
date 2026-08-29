@@ -1,0 +1,20 @@
+{
+  "name": "budgdt",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "bun@1.2.21",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter '@budgdt/web' --filter '@budgdt/api' dev",
+    "dev:web": "bun run --filter '@budgdt/web' dev",
+    "dev:api": "bun run --filter '@budgdt/api' dev",
+    "build": "bun run --filter '@budgdt/web' build && bun run --filter '@budgdt/api' build",
+    "lint": "bun run --filter '@budgdt/web' lint",
+    "typecheck": "bun run --filter '@budgdt/api' typecheck && bun run --filter '@budgdt/shared' typecheck",
+    "test": "bun run --filter '@budgdt/shared' test && bun run --filter '@budgdt/web' test && bun run --filter '@budgdt/api' test",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run build && bun run db:status",
+    "db:migrate": "bun run --filter '@budgdt/api' db:migrate",
+    "db:status": "bun run --filter '@budgdt/api' db:status",
+    "db:seed": "bun run --filter '@budgdt/api' db:seed"
+  }
+}
